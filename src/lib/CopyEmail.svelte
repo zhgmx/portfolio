@@ -82,12 +82,12 @@
 		<span class="tip-row">
 			<CopyStatusIcon copied={status === 'copied'} instant={keyboard} />
 			<span class="feedback-states" class:changed={status !== 'idle'}>
-				<span class="tip-host feedback-state idle" class:current={status === 'idle'}
-					>{messages.idle}</span
-				>
-				<span class="tip-host feedback-state result" class:current={status !== 'idle'}
-					>{status === 'error' ? messages.error : messages.copied}</span
-				>
+				<span class="tip-host feedback-state idle" class:current={status === 'idle'}>
+					{messages.idle}
+				</span>
+				<span class="tip-host feedback-state result" class:current={status !== 'idle'}>
+					{status === 'error' ? messages.error : messages.copied}
+				</span>
 			</span>
 		</span>
 		<span class="tip-path">{email}</span>

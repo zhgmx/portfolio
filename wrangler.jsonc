@@ -1,7 +1,8 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "portfolio",
-	"compatibility_date": "2026-08-10",
+	"compatibility_date": "2026-11-27",
+	"upload_source_maps": true,
 	"workers_dev": false,
 	"preview_urls": false,
 	"routes": [
@@ -13,11 +14,5 @@
 	"observability": {
 		"enabled": true
 	},
-	"main": ".svelte-kit/cloudflare/_worker.js",
-	"assets": {
-		"binding": "ASSETS",
-		"directory": ".svelte-kit/cloudflare"
-	},
-	"r2_buckets": [{ "binding": "RESUME", "bucket_name": "resume" }],
-	"compatibility_flags": ["nodejs_compat"]
+	"r2_buckets": [{ "binding": "RESUME", "bucket_name": "resume" }]
 }

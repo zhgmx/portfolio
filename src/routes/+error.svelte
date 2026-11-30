@@ -3,7 +3,7 @@
 	import { play } from 'cuelume';
 	import IconArrowLeftRegular from 'phosphor-icons-svelte/IconArrowLeftRegular.svelte';
 	import { onMount } from 'svelte';
-	import { site } from '$lib/seo';
+	import { site } from '#lib/seo.ts';
 
 	interface ErrorCopy {
 		heading: string;

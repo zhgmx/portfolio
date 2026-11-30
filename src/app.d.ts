@@ -1,6 +1,4 @@
-/// <reference types="@cloudflare/workers-types" />
-
-import type { PageSeo } from '$lib/seo';
+import type { PageSeo } from '#lib/seo.ts';
 
 // See https://svelte.dev/docs/kit/types#app.d.ts
 // for information about these interfaces
@@ -13,9 +11,6 @@ declare global {
 		}
 		interface PageState {
 			returnToHome?: boolean;
-		}
-		interface Platform {
-			env: { RESUME: R2Bucket };
 		}
 	}
 }

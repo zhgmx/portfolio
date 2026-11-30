@@ -42,5 +42,5 @@
 	{/if}
 	{#if label}{label}{/if}{#if isExternal}<Tooltip>
 			{@html previewHtml(href)}
-		</Tooltip>{/if}</a
->
+		</Tooltip>{/if}
+</a>

@@ -1,4 +1,4 @@
-import { getPost, getWriting, markdownHtml } from '$lib/server/content';
+import { getPost, getWriting, markdownHtml } from '#lib/server/content.ts';
 import { error } from '@sveltejs/kit';
 import type { EntryGenerator, PageServerLoad } from './$types';
 

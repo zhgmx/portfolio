@@ -1,6 +1,6 @@
-import { getProjects, getWriting } from '$lib/server/content';
-import { site } from '$lib/seo';
-import type { Entry } from '$lib/content';
+import { getProjects, getWriting } from '#lib/server/content.ts';
+import { site } from '#lib/seo.ts';
+import type { Entry } from '#lib/content.ts';
 import type { PageServerLoad } from './$types';
 
 function summary({ slug, title, description, image }: Entry) {

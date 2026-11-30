@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { afterNavigate, onNavigate, replaceState } from '$app/navigation';
+	import { afterNavigate, goto, onNavigate } from '$app/navigation';
 	import { bind, setEnabled, setVolume } from 'cuelume';
 	import { onMount } from 'svelte';
-	import { readSoundEnabled } from '$lib/sound';
-	import { bindTooltips, positionVisibleTooltips } from '$lib/tooltips';
-	import Footer from '$lib/Footer.svelte';
-	import Seo from '$lib/Seo.svelte';
+	import { readSoundEnabled } from '#lib/sound.ts';
+	import { bindTooltips, positionVisibleTooltips } from '#lib/tooltips.ts';
+	import Footer from '#lib/Footer.svelte';
+	import Seo from '#lib/Seo.svelte';
 	import './layout.css';
 
 	let { children } = $props();
@@ -25,11 +25,16 @@
 		if (type !== 'link' || from?.url.pathname !== '/') return;
 		if (to?.route.id !== '/projects/[slug]' && to?.route.id !== '/writing/[slug]') return;
 
-		replaceState('', { ...page.state, returnToHome: true });
+		void goto(page.url.href, {
+			shallow: true,
+			replace: true,
+			state: { ...page.state, returnToHome: true }
+		});
 	});
 
 	onNavigate((navigation) => {
 		if (
+			!navigation.shallow &&
 			document.startViewTransition &&
 			!window.matchMedia('(prefers-reduced-motion: reduce)').matches
 		) {

@@ -1,4 +1,4 @@
-import { absoluteUrl } from '$lib/seo';
+import { absoluteUrl } from '#lib/seo.ts';
 import type { RequestHandler } from './$types';
 
 export const prerender = true;

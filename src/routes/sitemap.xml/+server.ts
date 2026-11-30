@@ -1,5 +1,5 @@
-import { absoluteUrl } from '$lib/seo';
-import { getProjects, getWriting } from '$lib/server/content';
+import { absoluteUrl } from '#lib/seo.ts';
+import { getProjects, getWriting } from '#lib/server/content.ts';
 import type { RequestHandler } from './$types';
 
 export const prerender = true;

@@ -1,11 +1,10 @@
-import { error } from '@sveltejs/kit';
+import { env } from 'cloudflare:workers';
 import type { RequestHandler } from './$types';
 
 export const prerender = false;
 
-export const GET: RequestHandler = async ({ platform }) => {
-	if (!platform) error(503, 'Resume storage is unavailable.');
-	const object = await platform.env.RESUME.get('resume.pdf');
+export const GET: RequestHandler = async () => {
+	const object = await env.RESUME.get('resume.pdf');
 	if (!object) {
 		return new Response('Resume not found.', {
 			status: 404,

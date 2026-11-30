@@ -3,13 +3,13 @@
 	import IconGithubLogoRegular from 'phosphor-icons-svelte/IconGithubLogoRegular.svelte';
 	import IconLinkedinLogoRegular from 'phosphor-icons-svelte/IconLinkedinLogoRegular.svelte';
 	import IconReadCvLogoRegular from 'phosphor-icons-svelte/IconReadCvLogoRegular.svelte';
-	import CopyEmail from '$lib/CopyEmail.svelte';
-	import InlineLink from '$lib/InlineLink.svelte';
-	import ProjectThumb from '$lib/ProjectThumb.svelte';
-	import SoundToggle from '$lib/SoundToggle.svelte';
-	import ThemeToggle from '$lib/ThemeToggle.svelte';
-	import Tooltip from '$lib/Tooltip.svelte';
-	import { site } from '$lib/seo';
+	import CopyEmail from '#lib/CopyEmail.svelte';
+	import InlineLink from '#lib/InlineLink.svelte';
+	import ProjectThumb from '#lib/ProjectThumb.svelte';
+	import SoundToggle from '#lib/SoundToggle.svelte';
+	import ThemeToggle from '#lib/ThemeToggle.svelte';
+	import Tooltip from '#lib/Tooltip.svelte';
+	import { site } from '#lib/seo.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -202,9 +202,9 @@
 			<h2>Contact</h2>
 			<p>
 				You can contact me at
-				<CopyEmail label="mx@zhgmx.com" /> or on <InlineLink href={site.profiles.linkedin}
-					>LinkedIn</InlineLink
-				>.
+				<CopyEmail label="mx@zhgmx.com" /> or on <InlineLink href={site.profiles.linkedin}>
+					LinkedIn
+				</InlineLink>.
 			</p>
 			<p class="subtext">
 				Please read this before messaging:
