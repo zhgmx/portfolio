@@ -10,6 +10,14 @@ export const entries: EntryGenerator = () => getWriting().map(({ slug }) => ({ s
 export const load: PageServerLoad = ({ params }) => {
 	const entry = getPost(params.slug);
 	if (!entry) error(404, 'Not found');
-	const { body, draft: _draft, ...metadata } = entry;
-	return { entry: { ...metadata, html: markdownHtml(body) } };
+	const { body, draft: _draft, socialImage, ...metadata } = entry;
+	return {
+		entry: { ...metadata, html: markdownHtml(body) },
+		seo: {
+			title: entry.title,
+			description: entry.description,
+			socialImage,
+			article: { date: entry.date, image: entry.image }
+		}
+	};
 };

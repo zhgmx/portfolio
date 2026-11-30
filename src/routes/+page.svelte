@@ -1,73 +1,26 @@
 <script lang="ts">
+	import IconBriefcaseRegular from 'phosphor-icons-svelte/IconBriefcaseRegular.svelte';
 	import IconGithubLogoRegular from 'phosphor-icons-svelte/IconGithubLogoRegular.svelte';
 	import IconLinkedinLogoRegular from 'phosphor-icons-svelte/IconLinkedinLogoRegular.svelte';
 	import IconReadCvLogoRegular from 'phosphor-icons-svelte/IconReadCvLogoRegular.svelte';
-	import Seo from '$lib/Seo.svelte';
 	import CopyEmail from '$lib/CopyEmail.svelte';
 	import InlineLink from '$lib/InlineLink.svelte';
 	import ProjectThumb from '$lib/ProjectThumb.svelte';
 	import SoundToggle from '$lib/SoundToggle.svelte';
 	import ThemeToggle from '$lib/ThemeToggle.svelte';
 	import Tooltip from '$lib/Tooltip.svelte';
-	import { techLinks } from '$lib/tech';
-	import { homeTitle, homeDescription, jsonLdScript, person, siteUrl } from '$lib/seo';
+	import { site } from '$lib/seo';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
-	const resume = new URL('/resume.pdf', siteUrl);
-
-	const structuredData = {
-		'@context': 'https://schema.org',
-		'@graph': [
-			person,
-			{
-				'@type': 'WebSite',
-				'@id': `${siteUrl}/#website`,
-				name: 'Max Zhang',
-				url: `${siteUrl}/`,
-				inLanguage: 'en',
-				publisher: { '@id': `${siteUrl}/#person` }
-			}
-		]
-	};
+	const resume = new URL('/resume.pdf', site.url);
 
 	const socials = [
-		{ label: 'GitHub', href: 'https://github.com/zhgmx', icon: IconGithubLogoRegular },
+		{ label: 'GitHub', href: site.profiles.github, icon: IconGithubLogoRegular },
 		{
 			label: 'LinkedIn',
-			href: 'https://www.linkedin.com/in/zhgmx',
+			href: site.profiles.linkedin,
 			icon: IconLinkedinLogoRegular
-		}
-	];
-
-	const stack = [
-		{
-			label: 'Languages',
-			items: ['TypeScript', 'JavaScript', 'Java', 'Kotlin', 'Rust', 'SQL']
-		},
-		{
-			label: 'Web',
-			items: ['React', 'Next.js', 'SvelteKit', 'Vite', 'Tailwind CSS', 'Express', 'Node.js']
-		},
-		{
-			label: 'Tools',
-			items: [
-				'Bun',
-				'Docker',
-				'Podman',
-				'Git',
-				'Cloudflare',
-				'Tailscale',
-				'Linux',
-				'Figma',
-				'Technolutions Slate',
-				'Microsoft SQL Server',
-				'SQLite'
-			]
-		},
-		{
-			label: 'AI',
-			items: ['Codex', 'Claude']
 		}
 	];
 
@@ -76,37 +29,39 @@
 			role: 'Project Student Assistant',
 			company: 'Stony Brook University',
 			companyHref: 'https://www.stonybrook.edu/',
+			logo: 'stony-brook.png',
 			location: 'Stony Brook, NY',
 			dates: 'Oct 2026 – Present',
-			detail:
-				'I work with the Enrollment Management team, proofreading content in Technolutions Slate and reviewing academic program forms and web content at a university serving 27,700+ students.'
+			details: [
+				'Launched a Technolutions Slate portal for incoming students to access orientation, register for events, and find schedules and forms.',
+				'Built a TypeScript CLI to audit 500+ pages after a site migration and shared reports on broken links and other issues with the affected departments.',
+				'Build student-facing websites in Modern Campus CMS with Enrollment Management and departments across the university.'
+			]
 		},
 		{
-			role: 'Software Engineer Intern',
+			role: 'Software Development Intern',
 			company: 'Virtuos Games',
 			companyHref: 'https://www.virtuosgames.com/',
+			logo: 'virtuos.png',
 			location: 'Shanghai, China',
 			dates: 'Jul – Aug 2026',
-			detail:
-				'In the ERP Department, I built a full-stack business-requirements management application using Next.js, SQL Server, and AI-assisted development for employees and stakeholders across the organization. I added automated tests and combined code-quality checks with manual and LLM-assisted reviews to identify implementation issues and improve maintainability.'
+			details: [
+				'Built a full-stack app with Next.js and SQL Server for the ERP department to manage business requirements.',
+				'Wrote automated tests and used code-quality checks and LLM-assisted reviews to find issues.'
+			]
 		},
 		{
-			role: 'Web Developer & Technical Consultant',
-			company: 'Assessment Solutions, LLC.',
-			companyHref: 'https://assessmentsolutionsllc.com/',
+			role: 'Software Developer',
+			company: 'Freelance',
 			location: 'New York, NY',
-			dates: 'Nov 2025 – May 2026',
-			detail:
-				'I built and deployed the website for an education research and evaluation consultancy serving 30+ partner organizations. I managed post-launch content updates, deployments, and technical support as services evolved.'
+			dates: 'Jan 2025 – May 2026',
+			details: [
+				'Built backend services that tracked game statistics for 6M+ players and handled 100M+ lifetime requests.',
+				'Launched and maintained a website for an education research and evaluation consultancy serving 30+ partner organizations.'
+			]
 		}
 	];
 </script>
-
-<Seo title={homeTitle} description={homeDescription} />
-
-<svelte:head>
-	{@html jsonLdScript(structuredData)}
-</svelte:head>
 
 <div class="shell">
 	<main>
@@ -114,10 +69,7 @@
 			<div class="hero-top">
 				<div class="identity">
 					<img class="avatar" src="/favicon.svg" alt="" width="64" height="64" />
-					<div>
-						<h1>Max Zhang</h1>
-						<p class="role">@zhgmx</p>
-					</div>
+					<h1>{site.name}</h1>
 				</div>
 				<div class="top-links">
 					<a
@@ -159,24 +111,17 @@
 		<section class="section about">
 			<h2>About</h2>
 			<p>
-				I'm currently studying at <InlineLink
-					href="https://www.stonybrook.edu/"
-					label="Stony Brook University"
-				/>, with a focus on software engineering and AI tooling. I build software alongside school,
-				drawing on experiences from internships, freelance development, and smaller client projects.
-				This past summer, I interned at <InlineLink
-					href="https://www.virtuosgames.com/"
-					label="Virtuos"
-				/>, where I built a full-stack application in the ERP department to support internal
-				business processes across the company.
+				你好! I'm Max, an undergraduate at
+				<InlineLink href="https://www.stonybrook.edu/" label="Stony Brook University" />
+				pursuing a degree in computer science. I work with the
+				<InlineLink href="https://www.stonybrook.edu/erm/" label="Enrollment Management" />
+				team, where I build websites and manage web content.
 			</p>
 			<p>
-				Lately, I've been focused on AI tooling, LLMs, and the harnesses around them. I enjoy
-				experimenting with these systems and pushing them to their limits. I've been getting into
-				reverse engineering, especially using AI to build custom software for existing hardware. You
-				can find most of my work on
-				<InlineLink href="https://github.com/zhgmx" label="GitHub" />, and I'm always open to new
-				opportunities.
+				Before that, I did a lot of freelance work, mostly with gaming communities and startups. In
+				the summer of 2026, I interned at
+				<InlineLink href="https://www.virtuosgames.com/" label="Virtuos Games" />
+				in Shanghai. I'm always open to new opportunities, so feel free to reach out!
 			</p>
 		</section>
 
@@ -185,42 +130,33 @@
 			<div class="jobs">
 				{#each experience as job}
 					<div class="job">
-						<div class="job-row">
-							<span class="job-role">{job.role}</span>
-							<span class="job-dates">{job.dates}</span>
+						<div class="job-logo" aria-hidden="true">
+							{#if job.logo}
+								<span class="job-mark" style:--job-mark={`url('/experience/${job.logo}')`}></span>
+							{:else}
+								<IconBriefcaseRegular />
+							{/if}
 						</div>
-						<div class="job-row">
-							<span class="job-company">
+						<div>
+							<h3 class="job-role">{job.role}</h3>
+							{#if job.companyHref}
 								<InlineLink href={job.companyHref} label={job.company} />
-							</span>
-							<span class="job-location">{job.location}</span>
+							{:else}
+								{job.company}
+							{/if}
 						</div>
-						<p class="job-detail">{job.detail}</p>
+						<div class="job-meta">
+							<span>{job.dates}</span>
+							<span>{job.location}</span>
+						</div>
+						<ul class="job-details" role="list">
+							{#each job.details as detail}
+								<li>{detail}</li>
+							{/each}
+						</ul>
 					</div>
 				{/each}
 			</div>
-		</section>
-
-		<section class="section">
-			<h2>Stack</h2>
-			{#each stack as group}
-				<div class="stack-group">
-					<span class="stack-label">{group.label}</span>
-					<ul class="stack">
-						{#each group.items as name}
-							{@const tech = techLinks[name]}
-							<li>
-								<InlineLink
-									class="stack-item"
-									href={tech.href}
-									icon={`/skills/${tech.icon}.svg`}
-									label={name}
-								/>
-							</li>
-						{/each}
-					</ul>
-				</div>
-			{/each}
 		</section>
 
 		<section class="section">
@@ -266,7 +202,7 @@
 			<h2>Contact</h2>
 			<p>
 				You can contact me at
-				<CopyEmail label="mx@zhgmx.com" /> or on <InlineLink href="https://linkedin.com/in/zhgmx"
+				<CopyEmail label="mx@zhgmx.com" /> or on <InlineLink href={site.profiles.linkedin}
 					>LinkedIn</InlineLink
 				>.
 			</p>
@@ -314,11 +250,6 @@
 		font-weight: 600;
 		line-height: 1.25;
 		margin: 0;
-	}
-
-	.role {
-		color: var(--muted);
-		margin: 0.125rem 0 0;
 	}
 
 	.top-links {
@@ -389,56 +320,74 @@
 	}
 
 	.job {
-		display: flex;
-		flex-direction: column;
-		gap: 0;
+		--job-columns: 2.5rem minmax(0, 1fr);
+		--job-column-gap: 0.75rem;
+
+		display: grid;
+		grid-template-columns: var(--job-columns) auto;
+		column-gap: var(--job-column-gap);
+		align-items: start;
 	}
 
-	.job-row {
+	.job-logo {
 		display: grid;
-		grid-template-columns: 1fr auto;
-		gap: 0 1.5rem;
-		align-items: baseline;
+		align-self: center;
+		place-items: center;
+		aspect-ratio: 1;
+		border: 1px solid var(--hairline);
+		border-radius: 0.5rem;
+		background: var(--soft);
+	}
+
+	.job-mark {
+		width: 1.875rem;
+		height: 1.875rem;
+		background: currentColor;
+		mask: var(--job-mark) center / contain no-repeat;
+	}
+
+	.job-logo :global(svg) {
+		width: 1.25rem;
+		height: 1.25rem;
 	}
 
 	.job-role {
 		font-weight: 600;
 	}
 
-	.job-dates,
-	.job-location {
+	.job-meta {
+		display: flex;
+		flex-direction: column;
 		color: var(--muted);
 		text-align: right;
 	}
 
-	.job-detail {
-		margin: 1.5rem 0 0;
-		color: var(--muted);
-	}
-
-	.stack-group {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
-		margin-bottom: 1rem;
-	}
-
-	.stack-group:last-child {
-		margin-bottom: 0;
-	}
-
-	.stack-label {
-		color: var(--muted);
-		font-weight: 600;
-	}
-
-	.stack {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.375rem;
+	.job-details {
+		grid-column: 1 / -1;
 		list-style: none;
-		margin: 0;
+		margin: 0.625rem 0 0;
 		padding: 0;
+		color: var(--muted);
+	}
+
+	.job-details li {
+		display: grid;
+		grid-template-columns: var(--job-columns);
+		column-gap: var(--job-column-gap);
+	}
+
+	.job-details li::before {
+		content: '';
+		justify-self: center;
+		width: 0.25rem;
+		height: 0.25rem;
+		margin-block-start: calc(0.5lh - 0.125rem);
+		border-radius: 50%;
+		background: currentColor;
+	}
+
+	.job-details li + li {
+		margin-top: 0.25rem;
 	}
 
 	.items {
@@ -522,8 +471,7 @@
 		.item-title,
 		.project,
 		.project-title,
-		:global(.link.icon-link),
-		:global(.stack-item) {
+		:global(.link.icon-link) {
 			transition: none;
 		}
 	}
@@ -536,6 +484,17 @@
 
 		.top-links {
 			justify-content: flex-start;
+		}
+
+		.job {
+			grid-template-columns: var(--job-columns);
+		}
+
+		.job-meta {
+			grid-column: 2;
+			flex-flow: row wrap;
+			column-gap: 0.75rem;
+			text-align: left;
 		}
 
 		.project {

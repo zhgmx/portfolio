@@ -129,33 +129,6 @@ a {
 	transition: filter 150ms var(--ease-out);
 }
 
-.link.stack-item {
-	text-decoration: none;
-}
-
-.stack-item {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.375rem;
-	padding: 0.25rem 0.625rem;
-	border: 1px solid var(--hairline);
-	border-radius: 999px;
-	font-weight: 500;
-	transition:
-		transform 120ms var(--ease-out),
-		border-color 150ms var(--ease-out),
-		color 150ms var(--ease-out);
-}
-
-.stack-item:active {
-	transform: scale(0.97);
-}
-
-.stack-item .link-icon {
-	width: 0.875rem;
-	height: 0.875rem;
-}
-
 .link:focus-visible .tip,
 .copy-email:focus-visible .tip,
 .tip[data-open] {
@@ -275,15 +248,6 @@ a {
 @media (hover: hover) and (pointer: fine) {
 	.prose :where(a):hover {
 		color: var(--muted);
-	}
-
-	.stack-item:hover {
-		border-color: var(--muted);
-		color: var(--muted);
-	}
-
-	.stack-item:hover .link-icon {
-		filter: invert(0.565);
 	}
 
 	.link:hover {

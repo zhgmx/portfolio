@@ -1,7 +1,8 @@
 ---
 title: OpenUtils
 source: https://github.com/zhgmx/OpenUtils
-summary: A modular Minecraft client mod with customizable HUD tools and gameplay utilities.
+summary: A Minecraft 1.8.9 mod with 32 modules and a drag-and-drop HUD editor that saves your layouts.
+socialImage: /og/projects/openutils.png
 tech: Java
 order: 2
 ---

@@ -3,17 +3,17 @@ import { escapeAttribute, previewHtml, previewParts } from '../links';
 import type { Entry } from '../content';
 import { invalidContent, parseContent } from './content-parser';
 
-const projectFiles = import.meta.glob('../../content/projects/*.md', {
+const projectFiles = import.meta.glob<string>('../../content/projects/*.md', {
 	eager: true,
 	query: '?raw',
 	import: 'default'
-}) as Record<string, string>;
+});
 
-const writingFiles = import.meta.glob('../../content/writing/*.md', {
+const writingFiles = import.meta.glob<string>('../../content/writing/*.md', {
 	eager: true,
 	query: '?raw',
 	import: 'default'
-}) as Record<string, string>;
+});
 
 const markdown = new Marked({
 	renderer: {
@@ -57,7 +57,7 @@ export function getPost(slug: string): Entry | undefined {
 	return writing.find((entry) => entry.slug === slug);
 }
 
-export function linkHtml(href: string, label: string, title?: string): string {
+function linkHtml(href: string, label: string, title?: string): string {
 	const { external } = previewParts(href);
 	const target = external ? ' target="_blank" rel="noreferrer"' : '';
 	const titleAttribute = title ? ` title="${escapeAttribute(title)}"` : '';
@@ -66,5 +66,5 @@ export function linkHtml(href: string, label: string, title?: string): string {
 }
 
 export function markdownHtml(body: string): string {
-	return markdown.parse(body) as string;
+	return markdown.parse(body, { async: false });
 }

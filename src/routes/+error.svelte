@@ -3,6 +3,7 @@
 	import { play } from 'cuelume';
 	import IconArrowLeftRegular from 'phosphor-icons-svelte/IconArrowLeftRegular.svelte';
 	import { onMount } from 'svelte';
+	import { site } from '$lib/seo';
 
 	interface ErrorCopy {
 		heading: string;
@@ -73,7 +74,7 @@
 </script>
 
 <svelte:head>
-	<title>{page.status} | Max Zhang</title>
+	<title>{page.status} | {site.name}</title>
 	<meta name="description" content={copy.message} />
 	<meta name="robots" content="noindex" />
 </svelte:head>

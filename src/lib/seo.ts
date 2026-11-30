@@ -1,37 +1,55 @@
-export const siteUrl = 'https://zhgmx.com';
+export const site = {
+	name: 'Max Zhang',
+	url: 'https://zhgmx.com',
+	language: 'en-US',
+	socialImage: '/og/home.png',
+	profiles: {
+		github: 'https://github.com/zhgmx',
+		linkedin: 'https://www.linkedin.com/in/zhgmx'
+	}
+};
 
-export const homeTitle = 'Max Zhang';
-export const homeDescription =
-	'Max Zhang, an undergraduate at Stony Brook University intending to major in Computer Science. Explore projects in web development, Linux audio, and Minecraft.';
-export function socialImage(path: string, title: string) {
-	return {
-		url: `${siteUrl}/og/${path === '/' ? 'home' : path.replace(/^\//, '')}.png`,
-		alt: `${title}`
-	};
+export interface PageSeo {
+	title?: string;
+	description: string;
+	socialImage?: string;
+	article?: { date?: string; image?: string };
+}
+
+export function absoluteUrl(path: string): string {
+	return new URL(path, site.url).toString();
 }
 
 export const person = {
 	'@type': 'Person',
-	'@id': `${siteUrl}/#person`,
-	image: `${siteUrl}/icon-512.png`,
-	name: 'Max Zhang',
-	url: siteUrl,
+	'@id': absoluteUrl('/#person'),
+	image: absoluteUrl('/icon-512.png'),
+	name: site.name,
+	url: absoluteUrl('/'),
 	jobTitle: 'Undergraduate Student',
 	affiliation: {
 		'@type': 'CollegeOrUniversity',
 		name: 'Stony Brook University'
 	},
-	sameAs: ['https://github.com/zhgmx', 'https://www.linkedin.com/in/zhgmx']
+	sameAs: Object.values(site.profiles)
 };
 
-export function absoluteUrl(path: string): string {
-	return new URL(path, siteUrl).toString();
-}
-
-export function serializeJsonLd(value: unknown): string {
-	return JSON.stringify(value).replace(/</g, '\\u003c');
-}
+export const homepageSchema = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		person,
+		{
+			'@type': 'WebSite',
+			'@id': absoluteUrl('/#website'),
+			name: site.name,
+			url: absoluteUrl('/'),
+			inLanguage: site.language,
+			publisher: { '@id': person['@id'] }
+		}
+	]
+};
 
 export function jsonLdScript(value: unknown): string {
-	return `<script type="application/ld+json">${serializeJsonLd(value)}</script>`;
+	const json = JSON.stringify(value).replace(/</g, '\\u003c');
+	return `<script type="application/ld+json">${json}</script>`;
 }

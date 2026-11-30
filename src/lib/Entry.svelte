@@ -52,9 +52,9 @@
 					{#each entry.tech as name}
 						{@const tech = techLinks[name]}
 						<InlineLink
-							class="stack-item"
+							class="tech-tag"
 							href={tech.href}
-							icon={`/skills/${tech.icon}.svg`}
+							icon={`/tech/${tech.icon}`}
 							label={name}
 						/>
 					{/each}
@@ -77,7 +77,7 @@
 		</div>
 	</header>
 
-	<div class="prose">{@html entry.html ?? ''}</div>
+	<div class="prose">{@html entry.html}</div>
 </main>
 
 <style>
@@ -131,6 +131,30 @@
 		gap: 0.375rem;
 	}
 
+	.meta-pills :global(.link.tech-tag) {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		padding: 0.25rem 0.625rem;
+		border: 1px solid var(--hairline);
+		border-radius: 999px;
+		font-weight: 500;
+		text-decoration: none;
+		transition:
+			transform 120ms var(--ease-out),
+			border-color 150ms var(--ease-out),
+			color 150ms var(--ease-out);
+	}
+
+	.meta-pills :global(.tech-tag:active) {
+		transform: scale(0.97);
+	}
+
+	.meta-pills :global(.tech-tag .link-icon) {
+		width: 0.875rem;
+		height: 0.875rem;
+	}
+
 	.meta-links {
 		display: flex;
 		align-items: center;
@@ -166,6 +190,7 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
+		.meta-pills :global(.link.tech-tag),
 		:global(.link.meta-link) {
 			transition: none;
 		}
@@ -174,6 +199,10 @@
 	@media (hover: hover) and (pointer: fine) {
 		.back:hover {
 			color: var(--ink);
+		}
+
+		.meta-pills :global(.tech-tag:hover) {
+			border-color: var(--muted);
 		}
 
 		:global(.link.meta-link:hover) {

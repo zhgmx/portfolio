@@ -1,5 +1,5 @@
 import type { Entry } from '../content';
-import { techLinks } from '../tech';
+import { isTechnology } from '../tech';
 
 const metadataKeys = new Set([
 	'title',
@@ -8,6 +8,7 @@ const metadataKeys = new Set([
 	'url',
 	'source',
 	'image',
+	'socialImage',
 	'order',
 	'tech',
 	'summary',
@@ -78,14 +79,13 @@ export function parseContent(raw: string, source: string): Omit<Entry, 'slug'> {
 	}
 
 	const tech = meta.tech
-		? meta.tech
-				.split(',')
-				.map((value) => value.trim())
-				.filter(Boolean)
-		: undefined;
-	for (const name of tech ?? []) {
-		if (!techLinks[name]) invalidContent(source, `unknown tech value "${name}"`);
-	}
+		?.split(',')
+		.map((value) => value.trim())
+		.filter(Boolean)
+		.map((name) => {
+			if (!isTechnology(name)) invalidContent(source, `unknown tech value "${name}"`);
+			return name;
+		});
 
 	const body = match[2].trim();
 	if (!meta.summary && meta.draft !== 'true') {
@@ -99,6 +99,7 @@ export function parseContent(raw: string, source: string): Omit<Entry, 'slug'> {
 		url: meta.url,
 		source: meta.source,
 		image: meta.image ?? (firstImage ? firstImage[1].trim().replace(/\s+["'].*$/, '') : undefined),
+		socialImage: meta.socialImage,
 		order,
 		tech,
 		description: meta.summary ?? '',

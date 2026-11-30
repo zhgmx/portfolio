@@ -1,7 +1,8 @@
 ---
 title: LibreWave
 source: https://github.com/zhgmx/LibreWave
-summary: Linux-native audio control and mixing software for Elgato Wave hardware.
+summary: Control an Elgato Wave:3 on Linux and set separate audio levels for your headphones and stream.
+socialImage: /og/projects/librewave.png
 tech: Rust, Linux
 order: 1
 ---

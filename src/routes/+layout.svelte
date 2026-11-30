@@ -5,12 +5,11 @@
 	import { onMount } from 'svelte';
 	import { readSoundEnabled } from '$lib/sound';
 	import { bindTooltips, positionVisibleTooltips } from '$lib/tooltips';
-	import { absoluteUrl } from '$lib/seo';
 	import Footer from '$lib/Footer.svelte';
+	import Seo from '$lib/Seo.svelte';
 	import './layout.css';
 
 	let { children } = $props();
-	const canonical = $derived(absoluteUrl(page.url.pathname));
 
 	onMount(() => {
 		setEnabled(readSoundEnabled());
@@ -45,7 +44,6 @@
 </script>
 
 <svelte:head>
-	<link rel="canonical" href={canonical} />
 	<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
 	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
 	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -60,6 +58,10 @@
 		rel="stylesheet"
 	/>
 </svelte:head>
+
+{#if page.data.seo}
+	<Seo metadata={page.data.seo} />
+{/if}
 
 {@render children()}
 <Footer />

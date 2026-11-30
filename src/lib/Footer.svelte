@@ -1,11 +1,12 @@
 <script lang="ts">
 	import IconGithubLogoRegular from 'phosphor-icons-svelte/IconGithubLogoRegular.svelte';
 	import InlineLink from './InlineLink.svelte';
+	import { site } from './seo';
 </script>
 
 <footer class="site-footer">
 	<div class="footer-inner">
-		<p class="copyright">© 2026 Max Zhang</p>
+		<p class="copyright">© 2026 {site.name}</p>
 		<div class="footer-right">
 			<InlineLink
 				class="source-link"

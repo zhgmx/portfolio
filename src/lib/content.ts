@@ -1,3 +1,5 @@
+import type { Technology } from './tech';
+
 export interface Entry {
 	slug: string;
 	title: string;
@@ -6,8 +8,9 @@ export interface Entry {
 	url?: string;
 	source?: string;
 	image?: string;
+	socialImage?: string;
 	order?: number;
-	tech?: string[];
+	tech?: Technology[];
 	description: string;
 	body: string;
 	draft: boolean;
