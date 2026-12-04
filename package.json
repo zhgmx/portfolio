@@ -39,7 +39,7 @@
 		"wrangler": "^4.169.1"
 	},
 	"dependencies": {
-		"cuelume": "^0.2.10",
+		"cuelume": "0.2.2",
 		"marked": "^18.3.0",
 		"phosphor-icons-svelte": "^2.1.0"
 	}
